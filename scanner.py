@@ -1,5 +1,5 @@
 import os
-import datetime import date, timedelta
+from datetime import date, timedelta
 import requests
 import pandas as pd
 from dhanhq import DhanContext, dhanhq
