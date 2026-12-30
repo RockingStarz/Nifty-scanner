@@ -27,13 +27,20 @@ def send_telegram(message: str):
 
 
 def get_spot_bias():
+    today = date.today().strftime("%Y-%m-%d")
+    start_date = (date.today() - timedelta(days=5)).strftime("%Y-%m-%d")
+
     data = dhan.intraday_minute_data(
         security_id=str(UNDERLYING_ID),
         exchange_segment=UNDERLYING_SEG,
         instrument_type="INDEX",
+        from_date=start_date,
+        to_date=today,
     )
     if not data or data.get("status") != "success":
+        print("Dhan API response:", data)
         return None, 0.0
+
 
     df = pd.DataFrame(data["data"])
     df["close"] = df["close"].astype(float)
